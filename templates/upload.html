@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>Upload Mission</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Segoe UI;
+}
+
+body{
+
+background:#0d1310;
+color:white;
+padding:50px;
+
+}
+
+.card{
+
+width:700px;
+margin:auto;
+background:#182118;
+padding:35px;
+border-radius:15px;
+border:1px solid #324432;
+box-shadow:0 0 20px rgba(0,0,0,.45);
+
+}
+
+h1{
+
+color:#d8b44c;
+margin-bottom:25px;
+
+}
+
+label{
+
+display:block;
+margin-top:20px;
+margin-bottom:8px;
+
+}
+
+input,select{
+
+width:100%;
+padding:12px;
+background:#263226;
+color:white;
+border:none;
+border-radius:8px;
+
+}
+
+button{
+
+margin-top:30px;
+width:100%;
+padding:14px;
+background:#496b3f;
+color:white;
+border:none;
+border-radius:8px;
+font-size:16px;
+cursor:pointer;
+transition:.3s;
+
+}
+
+button:hover{
+
+background:#5d8551;
+
+}
+
+.info{
+
+margin-top:25px;
+background:#222c22;
+padding:18px;
+border-radius:10px;
+border-left:4px solid #d8b44c;
+font-size:14px;
+line-height:1.7;
+
+}
+
+.role{
+
+display:inline-block;
+margin-top:10px;
+padding:6px 12px;
+background:#355b35;
+color:#8cff8c;
+border-radius:20px;
+font-weight:bold;
+font-size:13px;
+
+}
+
+.back{
+
+display:block;
+margin-top:25px;
+text-align:center;
+text-decoration:none;
+color:white;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="card">
+
+<h1>📤 Upload Mission File</h1>
+
+<p>
+
+Logged in as <b>{{ user.rank }} {{ user.full_name }}</b>
+
+</p>
+
+<!-- NEW -->
+<div class="role">
+Role: {{ user.role }}
+</div>
+
+<form method="POST" enctype="multipart/form-data">
+
+<label>
+
+Choose Mission File
+
+</label>
+
+<input
+type="file"
+name="file"
+accept=".pdf,.doc,.docx,.txt,.png,.jpg,.jpeg"
+required>
+
+<label>
+
+Recipient
+
+</label>
+
+<select name="recipient" required>
+
+{% if recipients %}
+
+{% for recipient in recipients %}
+
+<option value="{{ recipient.id }}">
+{{ recipient.rank }} {{ recipient.full_name }}
+</option>
+
+{% endfor %}
+
+{% else %}
+
+<option disabled selected>
+No other officers registered
+</option>
+
+{% endif %}
+
+</select>
+
+<label>
+
+Classification
+
+</label>
+
+<select name="classification" required>
+
+<option>Confidential</option>
+
+<option>Secret</option>
+
+<option>Top Secret</option>
+
+</select>
+
+<button type="submit">
+
+🔐 Encrypt, Sign & Send Securely
+
+</button>
+
+</form>
+
+<div class="info">
+
+<b>Security Process</b><br><br>
+
+✔ AES-256 File Encryption<br>
+✔ RSA Encrypted Session Key<br>
+✔ SHA-256 Integrity Hash<br>
+✔ RSA Digital Signature<br>
+✔ PKI Certificate Authentication<br>
+✔ Secure Military File Transfer
+
+</div>
+
+<a
+class="back"
+href="/dashboard">
+
+← Back to Dashboard
+
+</a>
+
+</div>
+
+</body>
+
+</html>

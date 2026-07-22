@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>Verification Complete</title>
+
+<style>
+
+body{
+
+background:#0f1510;
+font-family:Segoe UI;
+color:white;
+display:flex;
+justify-content:center;
+align-items:center;
+min-height:100vh;
+margin:0;
+
+}
+
+.card{
+
+width:700px;
+background:#182118;
+padding:40px;
+border-radius:16px;
+border:1px solid #304330;
+box-shadow:0 0 35px rgba(0,0,0,.4);
+
+}
+
+h1{
+
+color:#d8b44c;
+text-align:center;
+margin-bottom:30px;
+
+}
+
+.check{
+
+padding:15px;
+margin:15px 0;
+background:#243224;
+border-left:5px solid #4CAF50;
+border-radius:8px;
+font-size:18px;
+
+}
+
+.info{
+
+margin-top:25px;
+background:#222c22;
+padding:20px;
+border-radius:10px;
+line-height:1.8;
+
+}
+
+.info b{
+
+color:#d8b44c;
+
+}
+
+.download{
+
+margin-top:30px;
+display:block;
+text-align:center;
+padding:16px;
+background:#416d39;
+color:white;
+text-decoration:none;
+font-weight:bold;
+border-radius:10px;
+font-size:18px;
+
+}
+
+.download:hover{
+
+background:#4f8744;
+
+}
+
+.back{
+
+display:block;
+margin-top:15px;
+text-align:center;
+color:white;
+text-decoration:none;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="card">
+
+<h1>
+
+🛡 Verification Successful
+
+</h1>
+
+<div class="check">
+
+✔ X.509 Certificate Verified
+
+</div>
+
+<div class="check">
+
+✔ Digital Signature Verified
+
+</div>
+
+<div class="check">
+
+✔ SHA-256 Integrity Verified
+
+</div>
+
+<div class="check">
+
+✔ AES Session Key Recovered
+
+</div>
+
+<div class="check">
+
+✔ Secure Decryption Completed
+
+</div>
+
+<div class="info">
+
+<b>Sender:</b> {{ sender.rank }} {{ sender.full_name }}<br>
+
+<b>Recipient:</b> {{ recipient.rank }} {{ recipient.full_name }}<br>
+
+<b>Filename:</b> {{ document.original_filename }}<br>
+
+<b>Classification:</b> {{ document.classification }}<br>
+
+<b>Status:</b> {{ document.status }}<br>
+
+<b>Upload Time:</b> {{ document.upload_time }}
+
+</div>
+
+<a
+class="download"
+href="/download/{{ document.id }}">
+
+⬇ Download Original File
+
+</a>
+
+<a
+class="back"
+href="/dashboard">
+
+← Back to Dashboard
+
+</a>
+
+</div>
+
+</body>
+
+</html>

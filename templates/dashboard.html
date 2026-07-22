@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>CryptoShieldMilitary Dashboard</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:"Segoe UI",sans-serif;
+}
+
+body{
+
+background:#0d1310;
+color:white;
+min-height:100vh;
+
+}
+
+.header{
+
+height:75px;
+
+display:flex;
+justify-content:space-between;
+align-items:center;
+
+padding:0 40px;
+
+background:#182118;
+
+border-bottom:1px solid #2d3d2d;
+
+box-shadow:0 4px 15px rgba(0,0,0,.3);
+
+}
+
+.logo{
+
+font-size:28px;
+font-weight:bold;
+color:#d8b44c;
+
+}
+
+.logout{
+
+text-decoration:none;
+color:white;
+background:#7b2f2f;
+padding:10px 20px;
+border-radius:8px;
+
+}
+
+.container{
+
+padding:35px;
+
+display:grid;
+
+grid-template-columns:320px 1fr;
+
+gap:25px;
+
+}
+
+.card{
+
+background:#182118;
+
+border:1px solid #2b382b;
+
+border-radius:15px;
+
+padding:25px;
+
+box-shadow:0 0 18px rgba(0,0,0,.35);
+
+}
+
+.card h2{
+
+margin-bottom:20px;
+
+color:#d8b44c;
+
+}
+
+.info{
+
+margin:14px 0;
+
+font-size:16px;
+
+}
+
+.status{
+
+display:flex;
+
+justify-content:space-between;
+
+margin:12px 0;
+
+padding:10px;
+
+background:#222c22;
+
+border-radius:8px;
+
+}
+
+.good{
+
+color:#57d457;
+
+font-weight:bold;
+
+}
+
+.main{
+
+display:grid;
+
+grid-template-columns:repeat(2,1fr);
+
+gap:25px;
+
+}
+
+.action{
+
+background:#182118;
+
+padding:30px;
+
+border-radius:15px;
+
+text-align:center;
+
+border:1px solid #2d3d2d;
+
+transition:.3s;
+
+cursor:pointer;
+
+}
+
+.action:hover{
+
+transform:translateY(-5px);
+
+background:#223022;
+
+}
+
+.action h3{
+
+margin-top:15px;
+
+color:#d8b44c;
+
+}
+
+.activity{
+
+margin-top:25px;
+
+background:#182118;
+
+padding:25px;
+
+border-radius:15px;
+
+border:1px solid #2b382b;
+
+}
+
+.activity h2{
+
+margin-bottom:20px;
+
+color:#d8b44c;
+
+}
+
+.activity p{
+
+margin:12px 0;
+
+color:#d5d5d5;
+
+}
+
+.footer{
+
+margin-top:30px;
+
+text-align:center;
+
+color:#888;
+
+padding-bottom:30px;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="header">
+
+<div class="logo">
+
+🛡 CryptoShieldMilitary
+
+</div>
+
+<a href="/logout" class="logout">
+
+Logout
+
+</a>
+
+</div>
+
+<div class="container">
+
+<div class="card">
+
+<h2>Officer Profile</h2>
+
+<div class="info">
+
+<b>Name</b><br>
+
+{{ user.full_name }}
+
+</div>
+
+<div class="info">
+
+<b>Rank</b><br>
+
+{{ user.rank }}
+
+</div>
+
+<div class="info">
+
+<b>Military ID</b><br>
+
+{{ user.military_id }}
+
+</div>
+
+<div class="info">
+
+<b>Username</b><br>
+
+{{ user.username }}
+
+</div>
+
+</div>
+
+<div>
+
+<div class="main">
+
+<div class="action" onclick="location.href='/upload'">
+
+<div style="font-size:55px;">📤</div>
+
+<h3>Upload Mission File</h3>
+
+<p>Encrypt, Sign & Store</p>
+
+</div>
+
+<div class="action" onclick="location.href='/inbox'">
+
+<div style="font-size:55px;">📥</div>
+
+<h3>Secure Inbox</h3>
+
+<p>Receive Assigned Files</p>
+
+</div>
+
+<div class="action" onclick="location.href='/logs'">
+
+<div style="font-size:55px;">📜</div>
+
+<h3>Audit Logs</h3>
+
+<p>View Security Events</p>
+
+</div>
+
+<div class="action" onclick="location.href='/certificate'">
+
+<div style="font-size:55px;">🪪</div>
+
+<h3>Certificate</h3>
+
+<p>View PKI Certificate</p>
+
+</div>
+
+</div>
+
+<div class="activity">
+
+<h2>Security Status</h2>
+
+<div class="status">
+
+<span>RSA Key Pair</span>
+
+<span class="good">✔ Generated</span>
+
+</div>
+
+<div class="status">
+
+<span>PKI Certificate</span>
+
+<span class="good">✔ Valid</span>
+
+</div>
+
+<div class="status">
+
+<span>AES Encryption</span>
+
+<span class="good">✔ Ready</span>
+
+</div>
+
+<div class="status">
+
+<span>Digital Signature</span>
+
+<span class="good">✔ Enabled</span>
+
+</div>
+
+</div>
+
+<div class="activity">
+
+<h2>Mission Statistics</h2>
+
+<div class="status">
+<span>📤 Files Uploaded</span>
+<span class="good">{{ uploaded_count }}</span>
+</div>
+
+<div class="status">
+<span>📥 Files Received</span>
+<span class="good">{{ received_count }}</span>
+</div>
+
+<div class="status">
+<span>✅ Verified Documents</span>
+<span class="good">{{ verified_count }}</span>
+</div>
+
+<div class="status">
+<span>⏳ Pending Verification</span>
+<span style="color:#ffd54f;font-weight:bold;">
+{{ pending_count }}
+</span>
+</div>
+
+</div>
+
+<div class="activity">
+
+<h2>Recent Activity</h2>
+
+<p>✔ Login Successful</p>
+
+<p>✔ PKI Certificate Verified</p>
+
+<p>✔ Secure Session Established</p>
+
+<p>✔ System Ready For Secure File Exchange</p>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="footer">
+
+CryptoShieldMilitary © 2026 • Secure Military Document Exchange using PKI, RSA, AES & Digital Signatures
+
+</div>
+
+</body>
+</html>

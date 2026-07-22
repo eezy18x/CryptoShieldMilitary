@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>CryptoShieldMilitary</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+
+height:100vh;
+
+background:
+linear-gradient(rgba(8,12,8,.84),rgba(8,12,8,.92)),
+url("https://images.unsplash.com/photo-1511884642898-4c92249e20b6?auto=format&fit=crop&w=2000&q=80");
+
+background-size:cover;
+background-position:center;
+
+display:flex;
+justify-content:center;
+align-items:center;
+
+overflow:hidden;
+
+}
+
+body::before{
+
+content:"";
+
+position:absolute;
+
+width:900px;
+height:900px;
+
+border:2px solid rgba(216,180,76,.08);
+
+border-radius:50%;
+
+animation:spin 25s linear infinite;
+
+}
+
+@keyframes spin{
+
+from{transform:rotate(0deg);}
+to{transform:rotate(360deg);}
+
+}
+
+.card{
+
+width:560px;
+
+background:rgba(15,20,15,.84);
+
+backdrop-filter:blur(15px);
+
+border-radius:18px;
+
+padding:45px;
+
+box-shadow:0 0 45px rgba(0,0,0,.6);
+
+text-align:center;
+
+border:1px solid rgba(255,255,255,.08);
+
+}
+
+.logo{
+
+font-size:75px;
+
+margin-bottom:15px;
+
+}
+
+h1{
+
+color:#d8b44c;
+
+margin-bottom:10px;
+
+font-size:38px;
+
+}
+
+.subtitle{
+
+color:#dddddd;
+
+margin-bottom:28px;
+
+font-size:18px;
+
+}
+
+.info{
+
+color:#bfc7bf;
+
+font-size:15px;
+
+line-height:30px;
+
+margin-bottom:35px;
+
+}
+
+.features{
+
+margin:30px 0;
+
+display:grid;
+
+grid-template-columns:1fr 1fr;
+
+gap:12px;
+
+}
+
+.feature{
+
+background:#1e281e;
+
+padding:15px;
+
+border-radius:10px;
+
+border:1px solid #2d3d2d;
+
+font-size:14px;
+
+}
+
+.feature b{
+
+display:block;
+
+color:#d8b44c;
+
+margin-bottom:6px;
+
+}
+
+.btn{
+
+display:block;
+
+width:100%;
+
+padding:15px;
+
+margin-top:18px;
+
+background:#3f6638;
+
+color:white;
+
+text-decoration:none;
+
+border-radius:8px;
+
+font-weight:bold;
+
+transition:.3s;
+
+}
+
+.btn:hover{
+
+background:#56854d;
+
+transform:translateY(-2px);
+
+}
+
+.footer{
+
+margin-top:35px;
+
+font-size:13px;
+
+color:#999;
+
+letter-spacing:1px;
+
+line-height:24px;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="card">
+
+<div class="logo">🛡</div>
+
+<h1>CryptoShieldMilitary</h1>
+
+<div class="subtitle">
+
+Secure Military Document Exchange System
+
+</div>
+
+<div class="info">
+
+A PKI-based secure communication platform for military officers providing authenticated identities, encrypted document exchange, digital signatures and integrity verification.
+
+</div>
+
+<div class="features">
+
+<div class="feature">
+
+<b>🔐 Encryption</b>
+
+AES-256 Secure File Encryption
+
+</div>
+
+<div class="feature">
+
+<b>🖋 Digital Signature</b>
+
+RSA-2048 Authentication
+
+</div>
+
+<div class="feature">
+
+<b>📜 Certificate</b>
+
+X.509 PKI Validation
+
+</div>
+
+<div class="feature">
+
+<b>🛡 Integrity</b>
+
+SHA-256 Hash Verification
+
+</div>
+
+</div>
+
+<a href="/login" class="btn">
+
+🔐 SECURE LOGIN
+
+</a>
+
+<a href="/register" class="btn">
+
+🪖 NEW OFFICER REGISTRATION
+
+</a>
+
+<div class="footer">
+
+CryptoShieldMilitary v1.0<br>
+
+RSA-2048 • AES-256 • SHA-256 • X.509 PKI • Digital Signatures
+
+</div>
+
+</div>
+
+</body>
+
+</html>

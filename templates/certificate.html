@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>Military Certificate</title>
+
+<style>
+
+body{
+
+background:#0d1310;
+font-family:Segoe UI;
+color:white;
+margin:0;
+padding:40px;
+
+}
+
+.card{
+
+width:750px;
+
+margin:auto;
+
+background:#182118;
+
+padding:35px;
+
+border-radius:15px;
+
+border:1px solid #2c3d2c;
+
+box-shadow:0 0 20px rgba(0,0,0,.4);
+
+}
+
+h1{
+
+text-align:center;
+
+color:#d8b44c;
+
+margin-bottom:35px;
+
+}
+
+.row{
+
+display:flex;
+
+justify-content:space-between;
+
+padding:12px 0;
+
+border-bottom:1px solid #2b382b;
+
+}
+
+.left{
+
+font-weight:bold;
+
+color:#d8b44c;
+
+}
+
+.right{
+
+color:white;
+
+}
+
+.valid{
+
+color:#55d955;
+font-weight:bold;
+
+}
+
+.invalid{
+
+color:#ff6666;
+font-weight:bold;
+
+}
+
+.download{
+
+display:block;
+
+margin-top:35px;
+
+text-align:center;
+
+text-decoration:none;
+
+background:#d8b44c;
+
+color:black;
+
+padding:14px;
+
+border-radius:10px;
+
+font-weight:bold;
+
+}
+
+.back{
+
+display:block;
+
+margin-top:15px;
+
+text-align:center;
+
+color:white;
+
+text-decoration:none;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="card">
+
+<h1>
+
+🪪 Military PKI Certificate
+
+</h1>
+
+<div class="row">
+<div class="left">Officer Name</div>
+<div class="right">{{ user.full_name }}</div>
+</div>
+
+<div class="row">
+<div class="left">Military ID</div>
+<div class="right">{{ user.military_id }}</div>
+</div>
+
+<div class="row">
+<div class="left">Rank</div>
+<div class="right">{{ user.rank }}</div>
+</div>
+
+<!-- NEW -->
+<div class="row">
+<div class="left">Role</div>
+<div class="right">{{ user.role }}</div>
+</div>
+
+<div class="row">
+<div class="left">Username</div>
+<div class="right">{{ user.username }}</div>
+</div>
+
+<div class="row">
+<div class="left">Certificate Status</div>
+
+{% if certificate_exists %}
+<div class="right valid">✔ VALID</div>
+{% else %}
+<div class="right invalid">✖ MISSING</div>
+{% endif %}
+
+</div>
+
+<div class="row">
+<div class="left">Certificate File</div>
+<div class="right">{{ user.certificate_path }}</div>
+</div>
+
+<div class="row">
+<div class="left">Public Key</div>
+<div class="right">{{ user.public_key_path }}</div>
+</div>
+
+<div class="row">
+<div class="left">Private Key</div>
+<div class="right">Stored Securely</div>
+</div>
+
+<div class="row">
+<div class="left">Certificate Standard</div>
+<div class="right">X.509</div>
+</div>
+
+<div class="row">
+<div class="left">RSA Key Size</div>
+<div class="right">2048-bit</div>
+</div>
+
+<div class="row">
+<div class="left">AES Encryption</div>
+<div class="right">AES-256</div>
+</div>
+
+<div class="row">
+<div class="left">Hash Algorithm</div>
+<div class="right">SHA-256</div>
+</div>
+
+<a
+class="download"
+href="/download_certificate">
+
+⬇ Download Certificate
+
+</a>
+
+<a
+class="back"
+href="/dashboard">
+
+← Back to Dashboard
+
+</a>
+
+</div>
+
+</body>
+
+</html>
